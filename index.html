@@ -1,0 +1,565 @@
+
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Quattrocento:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #2e3c29;
+  --gold: #8d6f40;
+  --gold-light: #b89460;
+  --ivory: #F5EBDE;
+  --ivory-card: #FEFAF5;
+  --cream-dark: #E8DECE;
+  --text: #2a2a22;
+  --muted: #5A7050;
+}
+.wrap { font-family: 'Quattrocento', serif; background: var(--ivory); color: var(--text); max-width: 600px; margin: 0 auto; overflow: hidden; }
+
+/* ══ HERO ══ */
+.hero {
+  background: var(--ivory);
+  min-height: 500px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 3.5rem 2rem 3rem;
+  position: relative; overflow: hidden; text-align: center;
+}
+.petal {
+  position: absolute; pointer-events: none; opacity: 0;
+  animation: fall linear forwards;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+@keyframes fall {
+  0%   { transform: translateY(-20px) rotate(0deg); opacity: 0.7; }
+  100% { transform: translateY(560px) rotate(360deg); opacity: 0; }
+}
+.corner-svg { position: absolute; opacity: 0.1; }
+.hero-top {
+  font-family: 'Quattrocento', serif;
+  font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--gold); font-weight: 700; margin-bottom: 1.8rem;
+}
+.hero-first-name {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(54px, 11vw, 80px);
+  color: var(--green); line-height: 1; display: block;
+}
+.hero-last-name {
+  font-family: 'Quattrocento', serif;
+  font-size: clamp(10px, 2vw, 13px); letter-spacing: 5px;
+  text-transform: uppercase; color: var(--green);
+  display: block; margin-bottom: 0.6rem; opacity: 0.7;
+}
+.hero-amp {
+  font-family: 'Pinyon Script', cursive;
+  font-size: 58px; color: var(--gold);
+  display: block; line-height: 1; margin: 0.2rem 0 0.5rem;
+}
+
+/* ══ PARENTS + INVITE ══ */
+.parents-section { background: var(--green); padding: 3rem 2rem; text-align: center; }
+.parents-eyebrow {
+  font-family: 'Quattrocento', serif; font-size: 10px; letter-spacing: 4px;
+  text-transform: uppercase; color: rgba(245,235,222,0.5);
+  font-weight: 700; margin-bottom: 2rem; line-height: 1.6;
+}
+.parents-names {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: clamp(17px, 3.5vw, 22px); color: var(--ivory);
+  font-weight: 400; line-height: 1.65; display: block;
+}
+.parents-divider { width: 120px; height: 1px; background: rgba(245,235,222,0.22); margin: 1.4rem auto; }
+.invite-section { background: var(--green); padding: 2rem 2rem 3rem; text-align: center; }
+.invite-eyebrow {
+  font-family: 'Quattrocento', serif; font-size: 10px; letter-spacing: 4px;
+  text-transform: uppercase; color: rgba(245,235,222,0.4);
+  font-weight: 700; margin-bottom: 1.4rem;
+}
+.invite-text {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: clamp(22px, 5vw, 32px); color: var(--ivory);
+  font-weight: 400; line-height: 1.55;
+}
+
+/* ══ DATE BAND ══ */
+.date-band {
+  background: var(--cream-dark); padding: 2.2rem 2rem;
+  text-align: center; position: relative; overflow: hidden;
+}
+.date-text {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-weight: 700; font-size: clamp(21px, 4.5vw, 30px);
+  color: var(--green); position: relative; z-index: 2;
+}
+.date-swirl { position: absolute; opacity: 0.15; }
+
+/* ══ CONTENT ══ */
+.content { padding: 0 1.4rem 2rem; background: var(--ivory); }
+
+/* ══ VENUE SECTION HEADER (illustration + flanking rules) ══ */
+.venue-header {
+  display: flex; align-items: center; gap: 0;
+  margin: 2.2rem 0 1rem;
+}
+.vh-rule { flex: 1; height: 1px; background: rgba(46,60,41,0.15); }
+.vh-illus { padding: 0 14px; flex-shrink: 0; }
+.vh-illus svg { display: block; }
+
+/* ══ VENUE CARD ══ */
+.venue-card {
+  background: var(--ivory-card);
+  border: 1px solid rgba(46,60,41,0.09);
+  border-radius: 14px; padding: 1.6rem 1.4rem 1.3rem;
+  text-align: center;
+}
+.venue-tag {
+  font-family: 'Quattrocento', serif; font-size: 10px;
+  letter-spacing: 4px; text-transform: uppercase;
+  color: var(--muted); font-weight: 700; margin-bottom: 6px;
+}
+.venue-name {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: clamp(22px, 5vw, 30px); color: var(--gold);
+  font-weight: 700; margin-bottom: 1.2rem;
+  padding-bottom: 1.1rem; border-bottom: 1px solid rgba(46,60,41,0.1);
+}
+.venue-cols { display: flex; align-items: flex-start; margin-bottom: 1.2rem; }
+.venue-col { flex: 1; padding: 0 1rem; text-align: center; }
+.venue-col:first-child { border-right: 1px solid rgba(46,60,41,0.13); }
+.venue-col-lbl {
+  font-family: 'Quattrocento', serif; font-size: 10px;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--green); font-weight: 700; margin-bottom: 6px;
+}
+.venue-col-val {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 16px; color: var(--text); font-weight: 400; line-height: 1.4;
+}
+.map-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 13px; background: var(--green); color: var(--ivory);
+  border: none; border-radius: 8px;
+  font-family: 'Quattrocento', serif; font-size: 11px;
+  letter-spacing: 3px; text-transform: uppercase;
+  cursor: pointer; text-decoration: none; font-weight: 700;
+  transition: opacity 0.2s;
+}
+.map-btn:hover { opacity: 0.85; }
+
+/* ══ ATTIRE CARD ══ */
+.attire-card {
+  background: var(--ivory-card);
+  border: 1px solid rgba(46,60,41,0.09);
+  border-radius: 14px; padding: 1.6rem 1.4rem;
+  text-align: center;
+}
+.attire-tag {
+  font-family: 'Quattrocento', serif; font-size: 10px;
+  letter-spacing: 4px; text-transform: uppercase;
+  color: var(--muted); font-weight: 700;
+  margin-bottom: 6px; line-height: 1.6;
+}
+.attire-name {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 30px; color: var(--gold); font-weight: 700;
+}
+
+/* ══ VERSE ══ */
+.verse-card {
+  background: var(--green); border-radius: 12px;
+  padding: 1.6rem 1.5rem; text-align: center;
+}
+.verse-text {
+  font-family: 'Playfair Display', serif; font-size: 15px;
+  color: var(--ivory); font-style: italic; font-weight: 400; line-height: 1.85;
+}
+.verse-ref {
+  display: block; margin-top: 12px; font-size: 10px;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: rgba(141,111,64,0.85); font-family: 'Quattrocento', serif; font-weight: 700;
+}
+
+/* ══ DIVIDER ══ */
+.sd {
+  display: flex; align-items: center; gap: 14px;
+  margin: 2rem 0 1.4rem;
+}
+.sd-rule { flex: 1; height: 1px; background: rgba(46,60,41,0.13); }
+.sd-label {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 20px; color: var(--green); font-weight: 400; white-space: nowrap;
+}
+
+/* ══ FAQ ══ */
+.faq-header-block { text-align: center; margin-bottom: 1.2rem; }
+.faq-main-title {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: clamp(22px, 4.5vw, 30px); color: var(--green);
+  font-weight: 700; line-height: 1.3; margin-bottom: 6px;
+}
+.faq-subtitle { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.faq-item {
+  background: var(--ivory-card); border: 1px solid rgba(46,60,41,0.09);
+  border-radius: 10px; margin-bottom: 8px; overflow: hidden;
+}
+.faq-question {
+  width: 100%; display: flex; justify-content: space-between;
+  align-items: center; padding: 14px 18px;
+  background: none; border: none; cursor: pointer; gap: 12px; text-align: left;
+}
+.faq-q-text { font-family: 'Quattrocento', serif; font-size: 14px; color: var(--text); }
+.faq-plus { font-size: 20px; color: var(--muted); font-weight: 300; flex-shrink: 0; transition: transform 0.25s; line-height: 1; }
+.faq-item.open .faq-plus { transform: rotate(45deg); color: var(--green); }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+.faq-answer-inner {
+  padding: 12px 18px 15px; font-size: 13px; color: var(--muted);
+  line-height: 1.75; font-style: italic;
+  border-top: 1px solid rgba(46,60,41,0.07);
+  font-family: 'Playfair Display', serif;
+}
+.faq-answer-inner strong { color: var(--green); font-style: normal; font-weight: 700; }
+
+/* ══ CONFIRM ══ */
+.confirm-intro { text-align: center; margin-bottom: 1.2rem; }
+.confirm-intro-text {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 16px; color: var(--green); line-height: 1.75;
+}
+.confirm-card {
+  background: var(--ivory-card); border: 1px solid rgba(46,60,41,0.09);
+  border-radius: 12px; padding: 1.2rem 1.25rem; margin-bottom: 0;
+}
+.confirm-lbl {
+  font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--muted); font-weight: 700; margin-bottom: 10px; display: block;
+  font-family: 'Quattrocento', serif;
+}
+.wa-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; padding: 13px 16px; background: var(--green); color: #fff;
+  border: none; border-radius: 8px;
+  font-family: 'Quattrocento', serif; font-size: 11px;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  font-weight: 700; cursor: pointer; text-decoration: none; transition: opacity 0.2s;
+}
+.wa-btn:hover { opacity: 0.85; }
+.badge {
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px; padding: 10px;
+  border: 1px dashed rgba(46,60,41,0.22); border-radius: 8px; margin-top: 12px;
+}
+.badge i { font-size: 13px; color: var(--muted); }
+.badge span {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--muted); font-weight: 700; font-family: 'Quattrocento', serif;
+}
+
+/* ══ GIFTS ══ */
+.gifts-card {
+  background: var(--ivory-card); border: 1px solid rgba(46,60,41,0.09);
+  border-radius: 12px; padding: 1.2rem 1.25rem;
+}
+.gift-intro {
+  font-size: 13px; color: var(--muted); font-style: italic;
+  line-height: 1.65; margin-bottom: 12px; padding-bottom: 12px;
+  border-bottom: 1px solid rgba(46,60,41,0.07);
+  font-family: 'Playfair Display', serif;
+}
+.gift-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 0; border-bottom: 1px solid rgba(46,60,41,0.05);
+}
+.gift-row:last-child { border-bottom: none; padding-bottom: 0; }
+.gift-row i { font-size: 16px; color: var(--gold); flex-shrink: 0; }
+.gift-lbl {
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--muted); font-weight: 700; margin-bottom: 2px; font-family: 'Quattrocento', serif;
+}
+.gift-val { font-family: 'Playfair Display', serif; font-size: 15px; color: var(--text); }
+
+/* ══ FOOTER ══ */
+.footer {
+  background: var(--green); padding: 2.2rem 1.5rem;
+  text-align: center; overflow: hidden;
+}
+.footer-names {
+  font-family: 'Pinyon Script', cursive; font-size: 58px;
+  color: var(--ivory); line-height: 1; margin-bottom: 10px;
+}
+.gold-line { width: 44px; height: 1px; background: var(--gold); opacity: 0.5; margin: 10px auto; }
+.footer-date {
+  font-size: 11px; letter-spacing: 3.5px; text-transform: uppercase;
+  color: rgba(245,235,222,0.4); font-family: 'Quattrocento', serif;
+}
+.mt14 { margin-top: 1.4rem; }
+</style>
+
+<div class="wrap">
+
+  <!-- ══ HERO ══ -->
+  <div class="hero" id="hero">
+    <svg class="corner-svg" style="top:14px;right:14px;" width="72" height="72" viewBox="0 0 72 72" fill="none">
+      <path d="M64 8 Q48 8 44 24 Q40 8 24 8 Q40 8 40 24 Q40 8 64 8Z" fill="#2e3c29"/>
+      <path d="M64 8 Q64 34 50 34 Q64 34 64 8Z" fill="#8d6f40"/>
+      <path d="M64 8 C58 38 34 48 14 68" stroke="#2e3c29" stroke-width="0.8" fill="none"/>
+      <circle cx="14" cy="68" r="2.5" fill="#8d6f40" opacity="0.6"/>
+    </svg>
+    <svg class="corner-svg" style="bottom:14px;left:14px;transform:rotate(180deg);" width="72" height="72" viewBox="0 0 72 72" fill="none">
+      <path d="M64 8 Q48 8 44 24 Q40 8 24 8 Q40 8 40 24 Q40 8 64 8Z" fill="#2e3c29"/>
+      <path d="M64 8 Q64 34 50 34 Q64 34 64 8Z" fill="#8d6f40"/>
+      <path d="M64 8 C58 38 34 48 14 68" stroke="#2e3c29" stroke-width="0.8" fill="none"/>
+      <circle cx="14" cy="68" r="2.5" fill="#8d6f40" opacity="0.6"/>
+    </svg>
+
+    <div class="hero-top">¡Nos casamos!</div>
+    <span class="hero-first-name">Jesús Emmanuel</span>
+    <span class="hero-last-name">Penayo Ortigoza</span>
+    <span class="hero-amp">&</span>
+    <span class="hero-first-name">María Paz</span>
+    <span class="hero-last-name">Martínez Penayo</span>
+  </div>
+
+  <!-- ══ PARENTS ══ -->
+  <div class="parents-section">
+    <svg width="60" height="18" viewBox="0 0 60 18" fill="none" style="margin-bottom:1.2rem;opacity:0.22;display:block;margin-left:auto;margin-right:auto;">
+      <path d="M0 9 Q15 0 30 9 Q45 18 60 9" stroke="#F5EBDE" stroke-width="1" fill="none"/>
+      <circle cx="30" cy="9" r="2" fill="#8d6f40"/>
+    </svg>
+    <div class="parents-eyebrow">Acompañados del amor<br>de nuestros padres:</div>
+    <span class="parents-names">Felipe Secundino Penayo<br>y Ana María Ortigoza</span>
+    <div class="parents-divider"></div>
+    <span class="parents-names">Cándido Miguel Ángel Martínez<br>y Sonia Magdalena Penayo</span>
+    <svg width="60" height="18" viewBox="0 0 60 18" fill="none" style="margin-top:1.2rem;opacity:0.22;display:block;margin-left:auto;margin-right:auto;">
+      <path d="M0 9 Q15 18 30 9 Q45 0 60 9" stroke="#F5EBDE" stroke-width="1" fill="none"/>
+      <circle cx="30" cy="9" r="2" fill="#8d6f40"/>
+    </svg>
+  </div>
+
+  <!-- ══ INVITATION ══ -->
+  <div class="invite-section">
+    <div class="invite-eyebrow">Y con la bendición de Dios<br>y el amor que nos une,</div>
+    <div class="invite-text">Queremos invitarte a<br>compartir uno de los<br>días más importantes<br>de nuestras vidas.</div>
+  </div>
+
+  <!-- ══ DATE BAND ══ -->
+  <div class="date-band">
+    <svg class="date-swirl" style="left:8px;top:50%;transform:translateY(-50%);" width="65" height="65" viewBox="0 0 65 65" fill="none">
+      <path d="M55 8 C36 8,8 28,13 48 C18 62,46 57,41 38 C36 22,18 28,22 42" stroke="#2e3c29" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+      <ellipse cx="22" cy="44" rx="3.5" ry="5.5" stroke="#2e3c29" stroke-width="1" fill="none"/>
+    </svg>
+    <svg class="date-swirl" style="right:8px;top:50%;transform:translateY(-50%) scaleX(-1);" width="65" height="65" viewBox="0 0 65 65" fill="none">
+      <path d="M55 8 C36 8,8 28,13 48 C18 62,46 57,41 38 C36 22,18 28,22 42" stroke="#2e3c29" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+      <ellipse cx="22" cy="44" rx="3.5" ry="5.5" stroke="#2e3c29" stroke-width="1" fill="none"/>
+    </svg>
+    <div class="date-text">Viernes, 07 de agosto - 2026</div>
+  </div>
+
+  <!-- ══ CONTENT ══ -->
+  <div class="content">
+
+    <!-- COUNTDOWN -->
+    <div class="sd"><div class="sd-rule"></div><div class="sd-label">Faltan</div><div class="sd-rule"></div></div>
+    <div style="display:flex;justify-content:center;gap:10px;margin-bottom:0.5rem;">
+      <div style="text-align:center;background:var(--green);border-radius:8px;padding:14px 16px;min-width:68px;"><span id="cd-d" style="font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--ivory);line-height:1;display:block;">--</span><span style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,235,222,0.5);display:block;margin-top:4px;">Días</span></div>
+      <div style="text-align:center;background:var(--green);border-radius:8px;padding:14px 16px;min-width:68px;"><span id="cd-h" style="font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--ivory);line-height:1;display:block;">--</span><span style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,235,222,0.5);display:block;margin-top:4px;">Horas</span></div>
+      <div style="text-align:center;background:var(--green);border-radius:8px;padding:14px 16px;min-width:68px;"><span id="cd-m" style="font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--ivory);line-height:1;display:block;">--</span><span style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,235,222,0.5);display:block;margin-top:4px;">Min</span></div>
+      <div style="text-align:center;background:var(--green);border-radius:8px;padding:14px 16px;min-width:68px;"><span id="cd-s" style="font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--ivory);line-height:1;display:block;">--</span><span style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,235,222,0.5);display:block;margin-top:4px;">Seg</span></div>
+    </div>
+
+    <!-- ══ CEREMONIA ══ -->
+    <div class="venue-header">
+      <div class="vh-rule"></div>
+      <div class="vh-illus">
+        <!-- SVG original de ceremonia.svg — viewBox 476.48×321.6, escalado a 90px alto -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 476.48 321.6" height="90" fill="#2e3c29">
+          <path d="M327.35,259.49l.53-12.06.11-22.43-.14-17.49c1.57-2.33.52-4.7-1.72-6.02l-24.76-24.17-27.41-26.95-12.1-10.98-13.75-13.71c-8.02-8-15.25-16.04-24.06-23.94l-20.55,26.12-18.8,23.14-8.79,11.75c-4.81,6.43-9.61,12.51-14.85,18.55l-4.91,5.66-13.31,16.27-.4,9.32c-.27,6.32.27,12.63-.37,18.87l-1.01,9.92-.52,5.89-.7,13.88,2.87-.48c.55-.09,1.73,1.22,1.8,1.82l.7,6.01c.17,1.5.61,2.48,1.72,3.3,2.95,1.28,3.62,4.26,2.32,7.02,2.93,2.54,3.57,6.41,1.18,9.29l-.33,1.42c-.09.39-1.48.59-1.72.28-1.98-2.6,2.25-5.15-.49-8.98l-.23-6.64c-2.92-2.26-5.15-4.98-5.5-8.56-.04-.44-.29-1.8-.69-1.71l-2.54.55.99-2.78-2.13-.48c-.41-.09.39-1.52.4-1.98l.36-11.51.14-11.66.48-6.52.52-6.99,1.17-7.39c.46-2.92.58-6.04-.12-8.69l-4.42,5.48-4.09-3.54c.87-1.58,2.01-2.83,3.21-4.17,3.64-4.05,6.03-8.85,9.42-13.11l8.9-11.18.86.64-11.32,16.49-8.33,10.02c-.46.56.03,2.34.64,2.45.82.14,1.33-.36,1.93-1.26,8.12-12.15,17.64-22.73,26.75-34.11l16.44-20.55,15.73-19.77,19.74-24.69,7.5-9.92,6.77,5.15c3.47,2.64,6.25,5.65,9.21,8.82l6.02,6.46,6.73,7.28,7.7,8.26c3.83,4.11,8.31,7.2,12.36,11.2l27.08,26.73,15.5,14.47,15.71,15.64c.71-.4,1.53-1.82,1.62-2.58.08-.71-.69-1.88-1.33-2.52l-10.26-10.26-12.8-11.67c-7.51-6.85-14.31-13.76-21.48-20.96l-20.17-20.26-11.93-11.07-6.78-6.28-23.32-23.13c-.52-.51-1.78-.03-2.21.51l-4.91,6.19c-4.07,5.14-7.75,10.21-11.15,15.78s-7.28,9.54-11.29,14.15l-7.01,8.05-14.42,18.54c-4.59,6.44-9.71,12.08-15.06,17.88l-.49.83c-.12.21-.71-.07-.83-.29s.03-.92.25-1.21l9.1-12.26c4.33-5.84,8.73-10.95,13.66-16.31,4.45-4.84,8.06-10.17,12.12-15.35l14.73-18.75,13.73-17.73c1.14-1.48,2.81-2.55,4.4-3.67l1.1-11.1c.29-2.9-2.7-5.17-4.56-6.72l-5.12-4.26c.1-1.02.9-2.38,1.72-3.09l3.8-3.32c6.46-5.65,12.56-11.21,18.47-17.5l1.74-9.31,1.36-6.06,4.11-13.86L252.13.24c.58-.2,1.23-.36,1.48-.13.32.29.85,1.43.91,1.94l1.35,11.84,1.32,7.3,1.26,6.53,1.49,8.15.56,6.83c.2,2.5,1.27,4.03,2.71,6.01l2.1,2.89,17.27,24.6c1.41,2.02-3.33,1.85-4.73,2.89-.62.46-1.04,2.1-1.11,3.16.01.37-1.55.3-1.56-.08.17-1.89-.86-3.66-2.36-4.62l-7.99-5.14c-.9-.58-2.2-.71-3.61-.53l.32,22.81c.03,2.35,2.21,4.04,4.06,5.02l8.65,4.58.32-17.62.56-.87c.17-.26,1.09.12,1.15.27l.05,22.35c.5,4.03.53,8.1.26,12.2-.13,1.93-.8,3.46,1.52,4.66l15.06,7.82,12.41,7.1,19.56,10.94c6.92,3.87,13.26,8.12,20.49,11.43,1.92.88,4.22,1.73,5.78,3.21l9.71,9.26,9.48,8.97,4.54,4.01,18.71,17.2,7.15,6.88,14.99,14.4c3.28,3.15,5.22,7.2,2.23,11.58l-.06,11.84.44,3.54c.04.3-1.02.78-1.24.56s-.74-1.14-.74-1.57v-12.4c0-2.51-1.06-3.62-3.65-3.75-3.82-.2-7.57-2.02-7.22-.87l.36,1.2c.39,1.7.11,4.02-1.02,5.33l-3.61-.39c-.78-.08-2.08-.34-2.52-.81-.53-.55-.46-2.25-.07-3.14l2.33,2.27c.34.33,1.5.56,1.98.42,1.27-.37.95-3.3.45-3.67-.31-.22-1.06-.39-1.5-.42l-1.83-.15c-.36-.03-.33-1.23-.27-1.46l3.72.16c.1-.41.26-1.12.15-.63l-3.6-1.4-4.63-1.58,1.03,7.44c.14,1.03-1.59,1.92-2.55,1.85l-5.03-.39c-.67-.05-2.02-1.06-2.03-1.75l-.1-8.65,3.87-.51-19.75-7.7c-1.26-.49-2.86-.74-3.68-.47,1.14.83,2.22,1.71,2.22,2.38l-.02,8.66c0,.98-1.42,3.31-2.39,3.05l-9.22-2.45c-1.21-.32-2.79-.51-3.9-1.18-.26-4.61.39-8.56,1.43-13.16l5.13,1.23c2.21.53,4.64,2.14,7.32.73l-25.85-10.25-6.93-3.11c-1.59-.71-3-1.01-5.03-.65l.17,22.76-.46,8.24-.41,27.71-.28,11.49c-.06,2.58-.34,4.75-1.54,7.11l1.28,3.5,1.73,4.77c.85,2.34,1.46,3.99-.06,6.33l2.5,2.22c.64,1.65,1.39,2.92,2.57,4.68l-1.31.92c-.84.59-3.16-1.3-2.85-5.46l-2.79-2.17c.63-2.18.23-3.59-.42-5.55l-1.64-4.98c-.63-1.93-1.72-3.63-2.98-5.36.61-.53,1.53-.71,2.98-.83l-1.59-5.62c-2.22-.96-3.33-3.09-3.6-5.5l-2.38-.85c-.06-.32,1.88-.99,2.32-.53l3.41,3.52,1.09.89c.22.18,1.13-.62,1.13-.95l.3-13.09Z"/>
+          <path d="M246.87,240.55c.03-.32.06-1.36.38-1.4l1.96-.21c1.12-.12,1.97-.25,3.12-.66l-6.98-1.32c2.25-1.22,4.09-.69,6.38-1.03l6.19-.91c.43-.91.39-2.58-.05-3.89l-13.07.16c-.53-6.45,1.3-13.49,4.74-18.97.77-1.22-.42-3.72-1.82-3.29-3.75,2.97-4.15,11.94-5.26,10.97-2.7-2.37-4.31-9.51-7.9-13.25l-4.94-5.15,2.39-2.78.8-1.03c.23-.3-1.22-.84-1.54-.64l-3.59,2.24c-1.21.76-2,.96-2.08,2.54-4.97,2.83-8.47,7.09-10.42,12.57l-1.51,4.26c-.1.28-.93.77-1.22.83-1.24.27-1.18-5.66-3.78-10.04-.65-.07-1.9.39-2.23.84s-.6,1.72-.31,2.2c4.07,6.97,6.97,18.61,1.98,18.75l-8.45.25c-1.47.04-2.03,4-.82,4.73l11.3-.05.25,9.7.05,18.26.04,23.46-.4,10.38c-.02.64-1.16,2.12-1.64,1.93l-2.49-1-9.71-.16-.5,8.02c-.02.33-.28,1.08-.42,1.35-.17.36-1.76-.06-1.75-.5l.37-11.01.65-6.96.24-27.78.85-6.08.27-24.21,1.21-9.26c.88-6.8,4.29-12.62,8.81-17.71,1.24-1.6,3.06-2.36,5.02-2.42l7.77-5.26,7.83-4.27,8.38,3.48c7.66,3.18,15.34,5.25,18.89,13.59l5.93,13.97,1.22,5.66.51,5.54-.09,27.18-.48,10.02-.59,10.91-.36,16.21-.23,5.01c-.15,3.18-.23,5.46-1.01,8.72-1.49-.71-2.25-1.17-2.99-1.81,1.34-2.25,2.07-5.19.7-7.22-1.19-1.76-4.3-.09-5.73-.22l-5.96-.57c-1.28-.12-2.63-1.47-2.61-2.83l.24-16.81.51-19.6c.11-4.35.08-8.27,0-12.63l-.2-11.93c-.02-1.01.54-2.08,1.7-2.56l-.1,25.54v22.48s.19,12.5.19,12.5c.01.67.17,1.91.34,2.41.2.6,1.63,1.12,2.27,1.12l7.67.02c1.16,0,2.51-1.82,2.49-2.92l-.11-7.24c-1.72,3.13-7.56,2.81-11.43,1.47l-.06-17.3,2.34-.99.61,13.02c.05,1.15.82,2.83,1.7,3.13,1.11.38,2.86.34,4.3.02l.17-16.14c-2.18.08-3.99.09-5.82-.72,1.84-.44,3.72-.72,5.76-.25,1.31.31,2.59,2.9,3.35,4.1l.34-7.5c.06-1.41.23-2.46-.28-3.9-1.99,4.03-8.73,4.26-12.49,1.58l.27-17.23.91-9.55Z"/>
+        </svg>
+      </div>
+      <div class="vh-rule"></div>
+    </div>
+
+    <div class="venue-card">
+      <div class="venue-tag">Ceremonia Religiosa</div>
+      <div class="venue-name">Parroquia San Sebastián</div>
+      <div class="venue-cols">
+        <div class="venue-col">
+          <div class="venue-col-lbl">Hora</div>
+          <div class="venue-col-val">20:30 hs</div>
+        </div>
+        <div class="venue-col">
+          <div class="venue-col-lbl">Dirección</div>
+          <div class="venue-col-val">Av. Mcal. López y Fernando de la Mora</div>
+        </div>
+      </div>
+      <a class="map-btn" href="https://maps.app.goo.gl/UKtf6AmCR2Tp63DLA" target="_blank" rel="noopener">
+        <i class="ti ti-map-pin"></i> Ver ubicación
+      </a>
+    </div>
+
+    <!-- ══ RECEPCIÓN ══ -->
+    <div class="venue-header">
+      <div class="vh-rule"></div>
+      <div class="vh-illus">
+        <!-- SVG original de recepcion.svg — viewBox 277.59×354.75, escalado a 90px alto -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 277.59 354.75" height="90" fill="#2e3c29">
+          <path d="M149.28,311.26c1.46,4.48,1.37,8.45,1.59,12.8.12,2.4.26,4.13-1.17,6.35-1.51,2.34-1.71,10.03-4.61,13.26-6.01,6.69-17.42,12.6-25.81,10.73l-4.48-1c-12.12-2.69-20.57-9.1-23.31-9.62l-11.3-2.14-13.73-1.31c-5.06-.48-10.21-2.46-13.77-6.2l-1.98-2.9-2.34-3.27c-4.07-5.68-6.47-12.65-7.77-19.63,4.19,1.57,4.66,5.55,6.62,8.32l7.47,10.6c1.38,1.96,3.92,4.09,5.79,5.58l12.16,1.72,7,.5c2.6.19,5.06.24,7.54,1.02,12.87,4.03,23.31,12.05,33.9,12.84,1.57.12,3.98-.8,5.62-1.14,3.02-.31,5.65-1.75,7.5-3.91,4.77-1.01,6.11-4.47,7.19-8.6s2.91-8.42,3.51-12.77c.05-.38.44-1.52.79-1.5l2.15.15c.18.05.23-1.21-.13-1.34l-2.01-.72c-.7-7.03,2.47-11.28,3.59-7.86Z"/>
+          <path d="M231.06,264.73c-.19-2.18-1.61-4.53-.74-6.8-.67-.71-1.11-1.64-.19-2.58,5.4,10.18,6.32,22.05,7.02,33.38l.49,7.96c.22,3.63.36,6.51-.61,10.18-.25.95,1.47,2.1,2.47,2.23,4.78.6,8.64,1.56,13.27,3.14.44-2.68-.11-5.16-.15-7.58l-.39-20.67-2.16-35.16-.72-9.58c-.59-7.86-.69-15.38.9-23.08l2.07-9.99c.15-.75,1.75-1.85,2.46-1.84,2.05,3.34,2,7.22.17,10.52.02,2.79-.24,5.34-.97,8.06l.1,18.81.38,5.07,1.84,20.92.49,8.04.31,19.95.1,10.06c.03,3.19,1,7.05-.66,9.92s-4.01,1.36-6.29.69l-13.93-4.09c-.88-.26-2.1-.77-2.51-1.35-.49-.7-.07-2.45-.07-3.43l-.03-12.21-1.52-17.4-1.15-13.16Z"/>
+          <path d="M200.7,98.92c-4.02,12.69-6.28,25.39-6.83,38.42-.09,2.21.21,3.84.9,6.12l4.22-3.28c.75-.58,2.86-.21,3.28.62.82,1.61-.03,2.59-1.32,3.55l-3.46,3.55c-1.12,1.15-3.46,1.67-4.77,1.18-1.83-.68-2.75-2.1-3.32-4.14-2.1-7.45-1.94-15.12-.08-22.76l7.21-29.67c1.74-6.91,4.04-13.18,7.95-19.13l.57-2.11c.13-.47-1-1.1-1.3-1.52-1.63-2.3-3.91-3.74-6.36-5.2-3.43-2.05-6.73-4.51-9.68-7.2-3.25-2.96-6.81-5.55-9.64-8.81l-6.98-8.03c-2.8-3.22-5.24-6.66-6.1-10.95.98-.28,1.91.4,2.23,1.23,1.02,2.66,2.76,4.11,4.63,5.97l7.74,7.72,5.59,5.44c1.78,1.06,3.17,2.54,4.14,4.37,2.18,1.17,4.38,2.48,6.07,4.33,4.43,4.85,8.88,4.03,12.14,9.19l2.31-2.91c.48.07,2.01,1.07,2.44,1.67s-.25,2.32-.65,3.02l-2.75,4.83-5.46,11.01c-1.66,4.27-2.28,8.64-2.69,13.49Z"/>
+          <path d="M159.06,338.27c.19-4.43,3.26-8.36,7.37-9.69,5.42-1.76,9.8,1.81,14.45,2.06l-3.32-9.09-4.47-9.75-1.78-5.3-3.43-11.23c.41-2.17.16-4.08-1.25-5.68l-1.33-13.08-.6-9.73-.39-7,1.16-4.98.14-21.46c.02-2.55,1.33-5.51,2.6-7.56,3.16,1.94,1.96,4.69,1.97,7.15l.05,20.23-.03,5.68v15.92s1.11,11.37,1.11,11.37c.69,7.14,2.66,14.23,5.68,20.67l3.69,7.87,5.43,11.52c1.13,2.4,1.96,5.46.15,7.83-2.37,3.09-6.86,3.41-10.39,1.75-2.66-1.25-5.27-2.55-8.33-2.57-4.98-.03-5.83,6.69-8.49,5.09Z"/>
+          <path d="M158.38,264.38l-2.07,11.55c-.52,2.9-2.12,5.36-4.36,7.74-1.77-3.8-.75-7.45-.13-11.23l.92-5.63,1.63-11.69,1.01-12.37-.03-15.76c-.03-15.32-4.85-32.65-4.76-43.14l.18-20.51.35-13.96c.01-.49.4-1.33.72-1.56,2.8-2,2.62,8.96,2.9,14.54l.93,19.04c.11,2.25.88,5.2.66,7.27-.28,2.59.05,3.68.85,6.03,1.01,2.99.89,6.8,1.4,10.13l1.38,8.95.77,9.66c.6,7.45.38,14.8.18,22.32l-.65,5.54-1.87,13.07Z"/>
+          <path d="M216.61,27.62c-3.99.51-.21,5.31-1.35,12.19-.57,3.45-.44,6.27,1.17,9.44-.65.99-2.69.56-3.42-.23-3-3.27-1.47-6.89-.91-10.83l1.29-9.16c.3-2.14-3.08-2.58-.99-6.59,1.25-2.39,3.2-5.38,6.39-4.63.65.15,2.33.8,2.84.42.78-1.76,1.73-4.15,2.96-5.47,2.13-2.29,5.15,1.18,5.57.72l1.08-1.19,1.91-1.96c.56-.57,2.41-.15,2.85.46l1.5,2.07c.61.84,4.04-1.71,8.1.69,1.25.74,2.12,2.87,2.54,4.74l1.35,5.91.36,3.83c.41,4.27-1.4,8.24-2.53,12.28l-1.46,5.21c-.25.88-2.17,1.94-3.12,1.94s-2.53-1.54-2.59-2.5l-.96-15.06c-2.57.81-4.4,1.08-6.62,1.33l-3.72,4.81c-.47.61-2.41.27-3.08-.1-2.62-1.46.76-6.98-4.72-8.88l-4.44.57Z"/>
+          <path d="M140.99,48.21l-1.48,4.78c3.31,4.85,2.45,11.13-1.88,15.06l-1.15.23c-.33.07-.29-1.34-.07-1.64,1.87-2.53,3.07-6.42,1.63-9.67l-.17-2.06-7.27,1.77-3.65,4.12c-1.67,1.88-4.63.13-6.35-.06-2.77-.31-4.92-.6-6.46-2.56-1.63-2.09-1.77-4.57-.95-7.33-1.64-.59-3.72-1.99-2.96-4.32l1.32-4.05c.14-.44.96-1.47,1.41-1.39l2.07.36c1.08-2.01,2.51-5.18,4.51-6.26l6.33-3.43c.33-.18,1.26-.06,1.55.16s-.08,1.46-.38,1.66l-6.44,4.36c-.9,1.58-2.18,3.53-3.58,5.06l-.65,5.15c-.16,1.25-.84,2.58-1.57,3.67-.02,2.25,1.77,5.24,4.14,6.3,1.69.75,5.42.8,6.59-.51,2.09-2.34,3.72-4.33,6.85-4.85s5.69-3.16,5.25-6.28l-3.94.43c.14-2.11,1.78-2.09,3.21-2.64l5.62-2.15c.43-.16,1.54.04,1.85.25s-.23,1.07-.5,1.38c-1.58,1.17-2.26,2.44-2.88,4.46Z"/>
+        </svg>
+      </div>
+      <div class="vh-rule"></div>
+    </div>
+
+    <div class="venue-card">
+      <div class="venue-tag">Recepción</div>
+      <div class="venue-name">Star Recepciones</div>
+      <div class="venue-cols">
+        <div class="venue-col">
+          <div class="venue-col-lbl">Hora</div>
+          <div class="venue-col-val">21:30 hs</div>
+        </div>
+        <div class="venue-col">
+          <div class="venue-col-lbl">Dirección</div>
+          <div class="venue-col-val">12 de Octubre c/ San Cosme, San Lorenzo</div>
+        </div>
+      </div>
+      <a class="map-btn" href="https://maps.app.goo.gl/d1icvenxUNn77J2j9" target="_blank" rel="noopener">
+        <i class="ti ti-map-pin"></i> Ver ubicación
+      </a>
+    </div>
+
+    <!-- ══ TENIDA ══ -->
+    <div class="venue-header">
+      <div class="vh-rule"></div>
+      <div class="vh-illus">
+        <!-- SVG original de tenida.svg — viewBox 278.54×291.74, escalado a 90px alto -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 278.54 291.74" height="90" fill="#2e3c29">
+          <path d="M225.47,276.67l-2.44,8.79c-6.91,2.56-14.68,2.79-22,.47-2.21-6.91-2.14-13.96-2.21-21.31l-.23-23.9-.52-9.02-5.09-40.89c-1.37-10.99-2.41-21.43-1.96-32.47.09-2.19-.92-3.69-3.01-4.58-3.27-1.39.5-4.44-1.89-7.26l-2.52,3.78c-5.45-.48-11.11-1.4-15.39-5.11-1.47-1.27-.15-3.66-.04-5.15l1.12-14.92,2.23-25.68-.89-11.44.44-7.58c.78-13.41,2.96-26.5,5.01-39.67.97-6.24,5.5-9.93,10.67-12.45,3.97-1.93,7.47-3.66,12.08-3.89,2.79-.14,5.56-1.58,7.96-2.98l5.77-3.36c2.25-1.31,3.08-4.91,2.85-7.39-.39-4.06,1.3-6.99,4.8-8.92,3.99-2.19,8.79-2.21,13.29-.61l3.28,2.52.27,7.83c.11,3.17,1.39,6.24,3.15,8.83,7.2,1.59,13.71,4.14,20.49,7.04,5.94.54,10.32,4.04,12.17,9.86,2.11,11.69,4.52,23.22,5.3,35.23l.09,23.49.3,10.73c.24,8.78-3.36,16.55-3.07,23.23l.89,20.55c-5.08,2.04-10.45,2.32-16.05,2.32-1.37,0-3.98,1.74-4.35,3.07-1.09,3.92-1.1,7.95-1.12,12.02-.05,13.88-1.76,27.19-3.98,40.83-.87,5.36-.29,10.66-.06,16.03l.86,20.19.04,15.14-1.98,11.49c-1.18,6.85-.57,13.09-1.64,13.49l-2.83,1.08-15.9.14c-.66-.54-1.59-1.82-1.8-2.52l-2.08-7.04Z"/>
+          <path d="M83.89,289.91c-2.56-.79-4.13-.07-6.35,1.18s-5.84.43-8.19-.7c-1.8-.86-3.26-1-5.06-.09s-4.13.74-5.65-.67c-4.81-4.46-8.82-1.18-13.95.59-1.85-.9-3.57-2.74-4.73-4.34-5.87-8.05-13.96-1.5-18.23-3.76-2.18-1.16-3.2-3.59-4.29-5.9l-13.6-2.86c-1.69-.35-4.27-3.23-3.78-5.01,1.2-4.36,3.3-8.09,5.09-12.2,2.07-4.75,3.27-9.66,4.97-14.58,2.99-8.61,4.35-17.25,6.35-26.19,2.1-9.38,3.46-18.4,4.44-27.97l.89-8.63,3.64-30.28c1.75-14.53,9.22-35.65,15.46-49.28,2.16-4.71,3.7-9.58,4.26-14.71.49-4.48-.93-8.56-3.28-12.21-3.7-5.76-5.76-11.91-8.36-18.2l-4.05-9.78c-1.1-2.65.11-6.28,3-7.55,7.56-3.31,15.24-6.13,22.27-10.52,2.07-1.29,3.24-3.81,3.64-5.89l1.55-8.15c.26-1.36,2.85-2.51,4.17-2.53l8.15-.11c8.64-.11,4.97,11.11,8.58,13.71,6.34,4.57,12.96,7.85,19.97,10.97,2.52,1.12,3.96,2.86,3.07,5.63l-3.13,9.74c-2.46,7.67-4.38,15.05-7.53,22.52-4.58,10.85-4.9,8.8.74,18.9,1.14,2.05,1.36,4.1,2.08,6.12l3.36,9.53,2.66,7.16,3.17,12.47c1.29,5.09,2.64,9.94,3.22,15.17.5,4.58,1.66,8.79,2.64,13.26l4.71,21.45c1.65,7.51,3.96,14.89,4.5,22.56.35,4.94,1.28,8.85,2.67,13.51,3.18,10.63,5.83,21.13,11,31.02,4.3,8.23,8.84,15.78,13.88,23.53.74,1.13.65,3.42.15,4.45-1.67,3.45-6.43.87-12.97,4.89-5.41,3.33-8.33-.76-13.13,4.34-3.02,3.2-7.68,2.98-11.74,2.18s-7.31.67-9.73,3.88c-4.75,6.29-8.77,5.75-16.53,3.35Z"/>
+        </svg>
+      </div>
+      <div class="vh-rule"></div>
+    </div>
+
+    <div class="attire-card">
+      <div class="attire-tag">Código de<br>Vestimenta</div>
+      <div class="attire-name">Elegante</div>
+    </div>
+
+    <!-- VERSÍCULO -->
+    <div style="margin-top:1.6rem;">
+      <div class="verse-card">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="margin-bottom:10px;opacity:0.35;display:block;margin-left:auto;margin-right:auto;">
+          <line x1="12" y1="2" x2="12" y2="22" stroke="#8d6f40" stroke-width="1.2"/>
+          <line x1="4" y1="8" x2="20" y2="8" stroke="#8d6f40" stroke-width="1.2"/>
+        </svg>
+        <div class="verse-text">"Y sobre todas estas cosas vestíos de amor,<br>que es el vínculo perfecto."</div>
+        <span class="verse-ref">Colosenses 3:14</span>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="sd mt14"><div class="sd-rule"></div><div class="sd-label">Antes del gran día</div><div class="sd-rule"></div></div>
+    <div class="faq-header-block">
+      <div class="faq-main-title">Todo lo que necesitas<br>saber antes del gran día</div>
+      <div class="faq-subtitle">Un poco de orientación para que tu tiempo con nosotros sea inolvidable.</div>
+    </div>
+
+    <div class="faq-item" id="faq1">
+      <button class="faq-question" onclick="toggleFaq('faq1')"><span class="faq-q-text">¿A qué hora debo llegar?</span><span class="faq-plus">+</span></button>
+      <div class="faq-answer" id="faq1-ans"><div class="faq-answer-inner">Te recomendamos <strong>llegar entre 15 a 20 minutos antes de la ceremonia</strong> para que todo comience de manera tranquila y puntual.</div></div>
+    </div>
+    <div class="faq-item" id="faq2">
+      <button class="faq-question" onclick="toggleFaq('faq2')"><span class="faq-q-text">¿Puedo llevar un acompañante?</span><span class="faq-plus">+</span></button>
+      <div class="faq-answer" id="faq2-ans"><div class="faq-answer-inner">Si tu invitación <strong>incluye un acompañante</strong>, será un placer recibirlo. Solo te pedimos que indiques su nombre al confirmar tu asistencia.</div></div>
+    </div>
+    <div class="faq-item" id="faq3">
+      <button class="faq-question" onclick="toggleFaq('faq3')"><span class="faq-q-text">¿Se permiten niños en la boda?</span><span class="faq-plus">+</span></button>
+      <div class="faq-answer" id="faq3-ans"><div class="faq-answer-inner">Agradecemos respetuosamente su comprensión: esta celebración ha sido organizada <strong>exclusivamente para adultos</strong>.</div></div>
+    </div>
+
+    <!-- CONFIRMACIÓN -->
+    <div class="sd mt14"><div class="sd-rule"></div><div class="sd-label">Confirmación</div><div class="sd-rule"></div></div>
+    <div class="confirm-intro">
+      <p class="confirm-intro-text">Nos encantaría contar con tu presencia<br>en este día tan especial.</p>
+    </div>
+    <div class="confirm-card">
+      <span class="confirm-lbl">Confirmación de asistencia</span>
+      <a class="wa-btn" href="https://wa.me/595993569004" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.126 1.535 5.858L.057 23.522a.75.75 0 0 0 .921.921l5.735-1.498A11.943 11.943 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.713 9.713 0 0 1-4.953-1.355l-.355-.21-3.684.963.983-3.595-.228-.37A9.712 9.712 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+        Confirmar asistencia
+      </a>
+    </div>
+    <div class="badge"><i class="ti ti-lock"></i><span>Invitación personal e intransferible</span></div>
+
+    <!-- REGALOS -->
+    <div class="sd mt14"><div class="sd-rule"></div><div class="sd-label">Regalos</div><div class="sd-rule"></div></div>
+    <div class="gifts-card">
+      <div class="gift-intro">Su presencia es nuestro mejor regalo; sin embargo, para quienes deseen acompañarnos con un obsequio, ponemos a disposición nuestra mesa de regalos.</div>
+      <div class="gift-row">
+        <i class="ti ti-at"></i>
+        <div><div class="gift-lbl">Alias de transferencia</div><div class="gift-val">0992287777</div></div>
+      </div>
+      <div class="gift-row">
+        <i class="ti ti-shopping-bag"></i>
+        <div><div class="gift-lbl">Lista de bodas · Feria Asunción</div><div class="gift-val">Jesús Penayo y Paz Martínez</div></div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- ══ FOOTER ══ -->
+  <div class="footer">
+    <svg width="80" height="18" viewBox="0 0 80 18" fill="none" style="margin-bottom:12px;opacity:0.18;display:block;margin-left:auto;margin-right:auto;">
+      <path d="M0 9 Q20 0 40 9 Q60 18 80 9" stroke="#F5EBDE" stroke-width="1" fill="none"/>
+      <circle cx="40" cy="9" r="2.5" fill="#8d6f40" opacity="0.7"/>
+    </svg>
+    <div class="footer-names">Jesús & María Paz</div>
+    <div class="gold-line"></div>
+    <div class="footer-date">07 · 08 · 2026</div>
+    <svg width="80" height="18" viewBox="0 0 80 18" fill="none" style="margin-top:12px;opacity:0.18;display:block;margin-left:auto;margin-right:auto;">
+      <path d="M0 9 Q20 18 40 9 Q60 0 80 9" stroke="#F5EBDE" stroke-width="1" fill="none"/>
+      <circle cx="40" cy="9" r="2.5" fill="#8d6f40" opacity="0.7"/>
+    </svg>
+  </div>
+
+</div>
+
+<script>
+function updateCountdown(){
+  const w=new Date('2026-08-07T20:30:00'),n=new Date(),diff=w-n;
+  if(diff<=0){['cd-d','cd-h','cd-m','cd-s'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='0';});return;}
+  const d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);
+  ['cd-d','cd-h','cd-m','cd-s'].forEach((id,i)=>{const e=document.getElementById(id);if(e)e.textContent=String([d,h,m,s][i]).padStart(2,'0');});
+}
+updateCountdown(); setInterval(updateCountdown,1000);
+
+function toggleFaq(id){
+  const item=document.getElementById(id),ans=document.getElementById(id+'-ans'),isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(f=>{f.classList.remove('open');const a=document.getElementById(f.id+'-ans');if(a)a.style.maxHeight='0';});
+  if(!isOpen){item.classList.add('open');ans.style.maxHeight=(ans.scrollHeight+48)+'px';}
+}
+
+function spawnPetals(){
+  const hero=document.getElementById('hero'); if(!hero)return;
+  const colors=['#6B8C76','#A8C0B0','#2e3c29','#8d6f40','#b89460','#A8C08A','#E8DECE'];
+  for(let i=0;i<12;i++){
+    const p=document.createElement('div'); p.className='petal';
+    const w=6+Math.random()*7,h=w*1.5;
+    p.style.width=w+'px'; p.style.height=h+'px';
+    p.style.left=Math.random()*100+'%'; p.style.top='-20px';
+    p.style.background=colors[Math.floor(Math.random()*colors.length)];
+    p.style.animationDuration=(4+Math.random()*5)+'s';
+    p.style.animationDelay=(Math.random()*7)+'s';
+    p.style.transform='rotate('+(Math.random()*360)+'deg)';
+    hero.appendChild(p);
+    setTimeout(()=>{if(p.parentNode)p.parentNode.removeChild(p);},13000);
+  }
+}
+spawnPetals(); setInterval(spawnPetals,6000);
+</script>
